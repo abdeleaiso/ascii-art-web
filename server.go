@@ -8,6 +8,18 @@ import (
 	"strings"
 )
 
+type PageData struct {
+	Ascii string
+}
+
+func HandleParse(w http.ResponseWriter) (*template.Template, error){
+	t, err := template.ParseFiles("./templates/index.html")
+	if err != nil {
+		return t, err
+	}
+	return t, nil
+}
+
 func main() {
 	//serve api on / route
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
@@ -15,12 +27,11 @@ func main() {
 			http.NotFound(w, r)
 			return
 		}
-		t, err := template.ParseFiles("./templates/index.html")
-		if err != nil {
-			http.Error(w, err.Error(), http.StatusInternalServerError)
-			return
+		t,_ := HandleParse(w)
+		d := PageData{
+			Ascii: "",
 		}
-		e := t.Execute(w, "")
+		e := t.Execute(w, d)
 		if e != nil {
 			fmt.Println("Error:", e)
 			return
@@ -36,7 +47,7 @@ func main() {
 		font := r.FormValue("font")
 		validfiles := []string{"shadow.txt", "standard.txt", "thinkertoy.txt"}
 		found := false
-		for _, v := range validfiles{
+		for _, v := range validfiles {
 			if font == v {
 				found = true
 			}
@@ -50,14 +61,19 @@ func main() {
 			fmt.Println("Error:", err)
 			return
 		}
-		str := strings.ReplaceAll(string(banner), "\\n", "\n")
+		str := strings.ReplaceAll(string(banner), "\r\n", "\n")
 		lines := strings.Split(str, "\n")
 		res := TransformToAscii(data, lines)
-		_, err = fmt.Fprintf(w, res)
-		if err != nil{
+		t,_ := HandleParse(w)
+		d := PageData{
+			Ascii: res,
+		}
+		err = t.Execute(w, d)
+		if err != nil {
 			fmt.Println("Error:", err)
 			return
 		}
+
 	})
 
 	port := ":8080"
