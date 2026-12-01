@@ -34,6 +34,17 @@ func main() {
 		}
 		data := r.FormValue("data")
 		font := r.FormValue("font")
+		validfiles := []string{"shadow.txt", "standard.txt", "thinkertoy.txt"}
+		found := false
+		for _, v := range validfiles{
+			if font == v {
+				found = true
+			}
+		}
+		if !found {
+			fmt.Println("Error: file not exists")
+			return
+		}
 		banner, err := os.ReadFile(font)
 		if err != nil {
 			fmt.Println("Error:", err)
@@ -42,7 +53,11 @@ func main() {
 		str := strings.ReplaceAll(string(banner), "\\n", "\n")
 		lines := strings.Split(str, "\n")
 		res := TransformToAscii(data, lines)
-		fmt.Println(res)
+		_, err = fmt.Fprintf(w, res)
+		if err != nil{
+			fmt.Println("Error:", err)
+			return
+		}
 	})
 
 	port := ":8080"
