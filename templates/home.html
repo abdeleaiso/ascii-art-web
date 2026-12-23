@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ASCII-ART-WEB</title>
+    </head>
+    <body>
+        <header>
+            <h3><a href="/">> ASCII-ART</a></h3>
+        </header>
+        <section>
+            <fieldset>
+                <h1>Turn text into ASCII art</h1>
+                <p>Pick a banner style, type your text, get a clean monospace</p>
+                <p>render you can copy anywhere.</p>
+            </fieldset><br>
+        </section>
+        <main>
+            <form action="/ascii-art" method="POST">
+                <div>
+                    <div>
+                        <label>Your Text</label><br>
+                        <textarea rows="4" cols="30" name="data" placeholder="Type something..."></textarea><br><br>
+                        <label>Banner Style</label><br>
+                        <select name="font">
+                            <option value="standard.txt">standard</option>
+                            <option value="shadow.txt" >shadow</option>
+                            <option value="thinkertoy.txt" >thinkertoy</option>
+                        </select>
+                        <button type="submit">generate</button>
+                    </div><br>
+                    <fieldset>
+                        <legend>Output</legend> 
+                        <pre>{{.}}</pre>
+                    </fieldset>
+                </div>
+            </form>
+        </main>  
+    </body>
+</html>
